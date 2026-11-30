@@ -1,0 +1,102 @@
+<div class="register-card">
+  <div class="card-header">
+    <div class="header-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <line x1="19" y1="8" x2="19" y2="14"></line>
+        <line x1="22" y1="11" x2="16" y2="11"></line>
+      </svg>
+    </div>
+    <h2>User Registration</h2>
+    <p class="subtitle">Enter a unique username and password to create an account</p>
+  </div>
+
+  <form #regForm="ngForm" (ngSubmit)="onSubmit(regForm)" novalidate class="register-form">
+    <!-- Success Alert -->
+    <div *ngIf="successMessage" class="alert alert-success" role="alert">
+      <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Duplicate Error Alert -->
+    <div *ngIf="duplicateError" class="alert alert-danger" role="alert">
+      <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span>{{ duplicateError }}</span>
+    </div>
+
+    <!-- Username Field -->
+    <div class="form-group">
+      <label for="username">Username <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          [class.is-invalid]="(usernameField.invalid && (usernameField.dirty || usernameField.touched || regForm.submitted)) || (username.trim().length === 0 && (usernameField.dirty || usernameField.touched || regForm.submitted)) || duplicateError"
+          placeholder="e.g. alex_smith"
+          [(ngModel)]="username"
+          #usernameField="ngModel"
+          (ngModelChange)="onUsernameChange()"
+          required
+          autocomplete="off"
+        />
+      </div>
+      <!-- Field Validation Feedback -->
+      <div *ngIf="usernameField.dirty || usernameField.touched || regForm.submitted" class="field-feedback">
+        <span *ngIf="usernameField.errors?.['required']" class="error-text">
+          Username is required.
+        </span>
+        <span *ngIf="!usernameField.errors?.['required'] && username.trim().length === 0" class="error-text">
+          Username cannot be empty or whitespace only.
+        </span>
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+      <label for="password">Password <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          [class.is-invalid]="passwordField.invalid && (passwordField.dirty || passwordField.touched || regForm.submitted)"
+          placeholder="Enter password"
+          [(ngModel)]="password"
+          #passwordField="ngModel"
+          (ngModelChange)="onPasswordChange()"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+      <!-- Field Validation Feedback -->
+      <div *ngIf="passwordField.dirty || passwordField.touched || regForm.submitted" class="field-feedback">
+        <span *ngIf="passwordField.errors?.['required']" class="error-text">
+          Password is required.
+        </span>
+      </div>
+      <small class="field-hint">Note: Passwords with fewer than 5 characters will be highlighted in red in the user list.</small>
+    </div>
+
+    <!-- Sign Up Button -->
+    <button type="submit" class="btn btn-primary">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <line x1="19" y1="8" x2="19" y2="14"></line>
+        <line x1="22" y1="11" x2="16" y2="11"></line>
+      </svg>
+      <span>Sign Up</span>
+    </button>
+  </form>
+</div>

@@ -1,3 +1,7 @@
+:host {
+  display: block;
+}
+
 .user-list-card {
   background: #ffffff;
   border-radius: 16px;
@@ -6,41 +10,42 @@
   border: 1px solid #eef2f6;
 }
 
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.header-icon {
-  width: 44px;
-  height: 44px;
+.header-icon.users {
   background: #f0fdf4;
   color: #16a34a;
-  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.list-legend {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #64748b;
+  flex-wrap: wrap;
+}
+
+.legend-item {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 6px;
 }
 
-.card-header h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #1e293b;
-  margin: 0 0 2px;
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
-.subtitle {
-  color: #64748b;
-  font-size: 0.88rem;
-  margin: 0;
-}
+.dot-red { background: #dc2626; }
+.dot-normal { background: #3b82f6; }
 
 .empty-state {
   text-align: center;
-  padding: 40px 20px;
+  padding: 36px 20px;
   background: #f8fafc;
   border-radius: 12px;
   border: 1.5px dashed #cbd5e1;
@@ -48,18 +53,18 @@
 
 .empty-icon {
   color: #94a3b8;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .empty-state h3 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: #334155;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
 .empty-state p {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: #64748b;
   margin: 0;
 }
@@ -76,14 +81,83 @@
 .user-item {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 12px 16px;
   border-radius: 10px;
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-item:hover {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  transform: translateX(3px);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar.short {
+  background: #fee2e2;
+  color: #dc2626;
 }
 
 .user-name {
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   color: #1e293b;
+}
+
+/* Password < 5 characters requirement: highlighted in RED */
+.user-name.short-password {
+  color: #dc2626 !important;
+}
+
+.badge-short {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.delete-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.user-item:hover .delete-action {
+  color: #ef4444;
+}
+
+.delete-hint {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.user-item:hover .delete-hint {
+  opacity: 1;
 }
